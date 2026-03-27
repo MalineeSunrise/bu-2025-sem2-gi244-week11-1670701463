@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     private InputAction smashAction;
     private InputAction breakAction;
 
+    public bool hasPowerUp = false;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -34,5 +36,42 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
 
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            if (hasPowerUp == true)
+            {
+                var rb = collision.gameObject.GetComponent<Rigidbody>();
+                var dir = collision.transform.position - transform.position;
+                rb.AddForce(5 * dir.normalized, ForceMode.Impulse);
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("PowerUp"))
+        {
+            hasPowerUp = true;
+            Destroy(other.gameObject);
+
+            if (countDownRoutine != null)
+            {
+                StopCoroutine(countDownRoutine);
+            }
+
+            countDownRoutine = StartCoroutine(PowerUpCountDoen());
+        }
+    }
+
+    private Coroutine countDownRoutine;
+
+    IEnumerator PowerUpCountDoen()
+    {
+        yield return new WaitForSeconds(10);
+        hasPowerUp = false;
     }
 }

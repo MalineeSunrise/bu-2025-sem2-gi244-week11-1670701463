@@ -8,9 +8,11 @@ public class SpawnManager : MonoBehaviour
 
     void Start()
     {
+        StartCoroutine(SpawnRoutine());
+
         //InvokeRepeating(nameof(RandomSpawn), 0, 5f);
-        StartCoroutine(Hello());
-        StartCoroutine(Goodbye());
+        //StartCoroutine(Hello());
+        //StartCoroutine(Goodbye());
     }
 
     void RandomSpawn()
@@ -20,21 +22,37 @@ public class SpawnManager : MonoBehaviour
         Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
     }
 
-    IEnumerator Hello()
-    {
-        Debug.Log("Hello" + Time.frameCount);
-        yield return null;
-        Debug.Log("Hello" + Time.frameCount);
-        yield return null;
-        Debug.Log("Hello" + Time.frameCount);
-        yield return null;
+    IEnumerator SpawnRoutine()
+    {   
+        yield return new WaitForSeconds(5);
+
+        while (true)
+        {
+            RandomSpawn();
+            yield return new WaitForSeconds(3); 
+        }
 
     }
 
-    IEnumerator Goodbye() 
-    {
-        yield return new WaitForSeconds(1);
-        Debug.Log("Bye" + Time.frameCount + "" + Time.time);
-    }
+    //IEnumerator Hello()
+    //{
+    //    Debug.Log("Hello" + Time.frameCount);
+    //    yield return null;
+    //    Debug.Log("Hello" + Time.frameCount);
+    //    yield return null;
+    //    Debug.Log("Hello" + Time.frameCount);
+    //    yield return null;
+
+    //}
+
+    //IEnumerator Goodbye() 
+    //{
+    //    while (true)
+    //    {
+    //        yield return new WaitForSeconds(1);
+    //        Debug.Log("Bye" + Time.frameCount + "" + Time.time);
+    //    }
+
+    //}
 
 }

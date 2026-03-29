@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     private InputAction breakAction;
 
     public bool hasPowerUp = false;
-
+    public GameObject indiCator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -64,6 +64,11 @@ public class PlayerController : MonoBehaviour
 
             countDownRoutine = StartCoroutine(PowerUpCountDoen());
         }
+
+        else if (other.gameObject.CompareTag("StunPower"))
+        {
+            indiCator.SetActive(true);
+        }
     }
 
     private Coroutine countDownRoutine;
@@ -72,5 +77,10 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForSeconds(10);
         hasPowerUp = false;
+    }
+
+    private void LateUpdate()
+    {
+        indiCator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
     }
 }

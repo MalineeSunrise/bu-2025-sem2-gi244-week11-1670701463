@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
     public float speed = 3f;
     private Rigidbody rb;
     private GameObject player;
-    public bool isStun = false;
+    public static bool isStun = false;
 
     private void Awake()
     {
@@ -16,34 +16,44 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
-
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-        
-    }
-
-    IEnumerator StunPower()
-    {
-        Vector3 dir = Vector3.zero;
-        yield return new WaitForSeconds(5);
-    }
-
-    public void enemyStun()
-    {
         if (isStun)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            return;
+        }
+
+        if (player != null)
         {
             Vector3 dir = player.transform.position - transform.position;
             dir.Normalize();
             rb.AddForce(dir * speed);
         }
+    }
 
-        else
+    IEnumerator StunPower()
+    {
+        isStun = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        
+
+        yield return new WaitForSeconds(5);
+        isStun = false;
+    }
+
+    public void enemyStun()
+    {
+        Debug.Log("enemyStun() called!");
+        if (!isStun)
         {
             StartCoroutine(StunPower());
-        }
+        }    
     }
 }
